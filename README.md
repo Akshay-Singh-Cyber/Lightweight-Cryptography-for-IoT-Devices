@@ -1,126 +1,58 @@
-# Lightweight Cryptography for IoT Devices
+# A Lightweight Security Architecture for IoT Using RO-PUF and ASCON
 
-> Hardware implementation of the NIST-standardized ASCON lightweight cryptographic algorithm for resource-constrained IoT devices using FPGA.
+**M.Tech Research Project · Information Security · NIT Rourkela**
+Supervisor: Dr. Dev Narayan Yadav, Assistant Professor, Dept. of CSE, NIT Rourkela
+Status: Ongoing (June 2026 – present)
 
-![Research](https://img.shields.io/badge/Research-Hardware%20Security-blue)
-![Language](https://img.shields.io/badge/Language-SystemVerilog-orange)
-![Platform](https://img.shields.io/badge/FPGA-Basys3-success)
-![Algorithm](https://img.shields.io/badge/Algorithm-ASCON-red)
-![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-yellow)
+> **Note:** This repository is a public overview of ongoing research. Source code, protocol design and detailed results are withheld until publication. For academic or recruitment purposes, details can be shared on request.
 
 ---
 
-## Overview
+## Problem
 
-The rapid growth of Internet of Things (IoT) devices has created a demand for cryptographic algorithms that provide strong security while operating within the limited computational, memory, and power constraints of embedded systems.
+Low-cost IoT devices usually store secret keys in flash memory, where physical attacks can read them out. They also lack the computing power and energy for conventional cryptography. This research builds a hardware-rooted security architecture that:
 
-This repository documents my M.Tech research project on the hardware implementation of the **ASCON** lightweight cryptographic algorithm, selected by **NIST** for lightweight cryptography standardization. The implementation targets the **Digilent Basys3 FPGA** platform using **SystemVerilog**, with the objective of designing an efficient architecture suitable for secure IoT applications.
+- derives a **device-unique identity from silicon**, so no key is ever stored, and
+- secures device communication with **lightweight authenticated encryption** suited to constrained devices.
 
-The repository will be updated throughout the course of the project with implementation details, hardware designs, simulation results, FPGA synthesis reports, and documentation.
+## Approach (high level)
 
----
+| Component | Role |
+| --- | --- |
+| **RO-PUF** (Ring Oscillator Physical Unclonable Function) | Generates a device-unique, unclonable response from manufacturing variation on the FPGA |
+| **ASCON** | NIST-selected lightweight authenticated-encryption algorithm for constrained devices |
+| **FPGA (Basys3, Artix-7)** | Hardware platform for the PUF and cryptographic core |
+| **Server** | Enrolls devices and authenticates them |
 
-## Objectives
+## Progress
 
-- Study lightweight cryptography for IoT devices.
-- Understand the ASCON authenticated encryption algorithm.
-- Design the hardware architecture using SystemVerilog.
-- Verify the implementation through simulation.
-- Implement the design on the Basys3 FPGA.
-- Analyze FPGA resource utilization.
-- Measure latency and throughput.
-- Explore hardware security considerations.
+- [x] Designed and implemented an RO-PUF in **Verilog** on the Basys3 FPGA
+- [x] Evaluated PUF quality (uniqueness and reliability across boards)
+- [x] Built a working prototype that **enrolls and authenticates two separate FPGA boards** with a server
+- [ ] Integrate ASCON for secure device communication
+- [ ] Extend to real IoT devices and publish results
 
----
+## Results
 
-## Hardware
+| Metric | Ideal | Measured |
+| --- | --- | --- |
+| Uniqueness (inter-chip Hamming distance) | 50% | _to be added_ |
+| Reliability (intra-chip stability) | 100% | _to be added_ |
+| Boards enrolled and authenticated | | 2 |
 
-- Digilent Basys3 FPGA
-- Xilinx Artix-7 FPGA
 
----
+## Tools and skills
 
-## Development Tools
+Verilog HDL · Xilinx Vivado · Basys3 (Artix-7) FPGA · Hardware security · PUF design and evaluation · Lightweight cryptography (ASCON) · IoT security
 
-- Xilinx Vivado
-- SystemVerilog
-- Icarus Verilog
-- GTKWave
+## Publication
 
----
+Paper in preparation. Citation details will be added once published.
 
-## Repository Structure
+## Contact
 
-```text
-lightweight-cryptography-iot/
-│
-├── docs/
-│   ├── papers/
-│   ├── reports/
-│   ├── project-plan.md
-│   └── references.md
-│
-├── hardware/
-│   ├── ascon/
-│   ├── uart/
-│   ├── testbench/
-│   ├── constraints/
-│   └── synthesis/
-│
-├── images/
-│
-├── results/
-│
-├── .gitignore
-└── README.md
-```
+Akshay Singh · M.Tech CSE (Information Security), NIT Rourkela · [GitHub](https://github.com/Akshay-Singh-Cyber) · [LinkedIn](https://linkedin.com/in/akshay-singh-817318175/)
 
 ---
 
-## Current Progress
-
-| Task | Status |
-|------|--------|
-| Literature Survey | ✅ Completed |
-| ASCON Specification Study | 🔄 In Progress |
-| Hardware Architecture Design | ⏳ Planned |
-| RTL Implementation | ⏳ Planned |
-| Functional Simulation | ⏳ Planned |
-| FPGA Implementation | ⏳ Planned |
-| Performance Evaluation | ⏳ Planned |
-| Documentation | 🔄 Ongoing |
-
----
-
-## Future Work
-
-- Complete RTL implementation of ASCON.
-- Functional verification using simulation.
-- FPGA synthesis and implementation.
-- Resource utilization analysis.
-- Timing and throughput evaluation.
-- Performance comparison with existing lightweight cryptographic implementations.
-- Investigation of hardware security aspects.
-
----
-
-## References
-
-- ASCON Specification
-- NIST Lightweight Cryptography Standardization Project
-- Digilent Basys3 FPGA Reference Manual
-- Xilinx Vivado Documentation
-
----
-
-## Author
-
-**Akshay Singh**
-
-M.Tech, Computer Science & Engineering (Information Security)
-
-National Institute of Technology Rourkela
-
----
-
-> **Note:** This repository is an active research project and will be updated regularly as the implementation progresses.
+© 2026 Akshay Singh. All rights reserved. No part of this work may be reproduced or reused without permission.
