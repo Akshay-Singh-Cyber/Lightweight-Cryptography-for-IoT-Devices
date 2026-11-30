@@ -34,11 +34,9 @@ Low-cost IoT devices usually store secret keys in flash memory, where physical a
 
 ## Results
 
-| Metric | Ideal | Measured |
-| --- | --- | --- |
-| Uniqueness (inter-chip Hamming distance) | 50% | _to be added_ |
-| Reliability (intra-chip stability) | 100% | _to be added_ |
-| Boards enrolled and authenticated | | 2 |
+- RO-PUF evaluated for uniqueness and reliability across multiple FPGA boards
+- Working prototype: two separate Basys3 boards enrolled and authenticated with a server
+- Detailed results will be published with the paper
 
 
 ## Tools and skills
